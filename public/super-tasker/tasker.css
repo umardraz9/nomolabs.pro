@@ -301,3 +301,19 @@
   .phone-showcase .carousel-stage { height: 430px; min-height: 0; }
   .phone-showcase .phone { height: 410px; }
 }
+@media(max-width:700px){
+ .site-header{flex-direction:column;gap:12px;padding:16px}
+ .site-header nav{max-width:none;justify-content:flex-start;gap:4px 18px}
+ .site-header nav a{font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+ .wrap{width:calc(100% - 32px)}
+ .hero{height:auto;min-height:0;padding:48px 0}
+ .hero-copy{padding:0}
+ .hero h1{font-size:clamp(60px,19vw,100px);letter-spacing:-.05em}
+ .hero-art{object-position:72% center;opacity:.6}
+ .hero-lead{font-size:16px;max-width:100%}
+ .platform{font-size:12px}
+ .section{padding:48px 0}
+ .phone-showcase{min-height:0}
+ .phone-showcase .carousel-stage{width:100%;overflow:hidden}
+ .section-heading,.plan-panel,.support-grid{min-width:0}
+}

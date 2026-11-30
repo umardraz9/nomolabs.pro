@@ -19,3 +19,4 @@ dist/
 /deploy-manifest.json
 /generated-contact-*.jpg
 /generated-image-index.json
+.vercel

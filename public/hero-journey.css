@@ -62,3 +62,16 @@
   .journey-card-link:is(:hover, :focus-visible) .journey-card-surface,
   .journey-card-link:is(:hover, :focus-visible) img { transform: none; }
 }
+@media(max-width:700px){
+ body>header{height:auto;flex-wrap:wrap;padding:16px;gap:12px}
+ body>header nav{flex-wrap:wrap;gap:4px 16px}
+ body>header nav a{min-height:44px;display:inline-flex;align-items:center}
+ .hero-opening .hero-intro{width:88vw}
+ .hero-opening .hero-intro h1{font-size:clamp(34px,9vw,52px)}
+ .hero-opening .hero-opening-description{font-size:15px}
+ .hero-opening .journey-card{opacity:.25!important;pointer-events:none}
+ .hero-reveal{width:90vw;padding:0 16px}
+ .hero-reveal h2{font-size:clamp(30px,8vw,42px)}
+ .hero-stage{min-height:0;height:100svh}
+ .hero-reveal p{font-size:15px}
+}
