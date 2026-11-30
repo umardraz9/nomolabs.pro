@@ -22,3 +22,19 @@
  .nav a{min-height:44px;display:inline-flex;align-items:center}
  .wrap{width:calc(100% - 32px)}
 }
+/* Keep the caption from shrinking the hero's main copy on phones. */
+@media(max-width:700px){
+ .hero{display:block;padding:42px 0 32px;min-height:0}
+ .hero>.wrap{width:calc(100% - 40px);margin-inline:auto}
+ .hero .eyebrow{max-width:30ch;font-size:10px;line-height:1.7}
+ .hero h1{font-size:clamp(56px,16vw,90px);line-height:1;letter-spacing:-.045em;margin:20px 0}
+ .hero .tagline{font-size:21px;line-height:1.35;max-width:28ch}
+ .hero .lead{font-size:16px;line-height:1.75;max-width:100%}
+ .hero .actions{display:grid;grid-template-columns:1fr;gap:10px;margin:24px 0}
+ .hero .actions .button{width:100%;min-height:50px;padding:12px 16px;font-size:14px}
+ .hero .release-status{font-size:12px;line-height:1.6;align-items:baseline}
+ .hero-note{position:static;margin:24px 20px 0;padding-top:20px;border-top:1px solid var(--line);text-align:left;font-size:18px}
+ .hero-art{object-position:68% center}
+ .hero:before{background:linear-gradient(90deg,#0d1511ed,#0d1511a0),linear-gradient(0deg,var(--bg),transparent 65%)}
+ .nav{top:100%}
+}
