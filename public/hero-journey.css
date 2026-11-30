@@ -92,3 +92,4 @@
  .hero-stage .journey-card-surface{transform:none!important}
  .hero-stage .journey-card-details{opacity:1;transform:none;font-size:11px;padding:22px 4px 10px}
 }
+@media(max-width:700px){.hero-stage .hero-intro{order:0}.hero-stage .hero-cards{order:1}}
