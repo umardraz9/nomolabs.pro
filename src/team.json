@@ -1,5 +1,20 @@
 [
-  {"name":"Uzair Akram","role":"Production & Management","source":"WhatsApp Image 2026-11-05 at 12.30.48 AM.jpeg"},
-  {"name":"M Umar Hassan","role":"Programming (Engineering)","source":"WhatsApp Image 2026-11-05 at 12.31.00 AM.jpeg"},
-  {"name":"Asghar Abbas","role":"Quality Assurance (QA) & Testing","source":"WhatsApp Image 2026-11-05 at 12.32.26 AM.jpeg"}
+  {
+    "name": "Uzair Akram",
+    "role": "Production & Management",
+    "source": "WhatsApp Image 2026-11-05 at 12.30.48 AM.jpeg",
+    "description": "Uzair plans the work behind each release, bringing the team together around what to build next."
+  },
+  {
+    "name": "M Umar Hassan",
+    "role": "Programming (Engineering)",
+    "source": "WhatsApp Image 2026-11-05 at 12.31.00 AM.jpeg",
+    "description": "Umar turns game rules and app designs into working software, from character movement to the controls players use."
+  },
+  {
+    "name": "Asghar Abbas",
+    "role": "Quality Assurance (QA) & Testing",
+    "source": "WhatsApp Image 2026-11-05 at 12.32.26 AM.jpeg",
+    "description": "Asghar plays through builds, checks how features behave and helps the team track down problems before release."
+  }
 ]

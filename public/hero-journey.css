@@ -16,3 +16,49 @@
 
 /* Give the scroll journey more room to unfold. */
 @media (prefers-reduced-motion: no-preference){.hero-journey{height:340vh}@media(max-width:680px){.hero-journey{height:280vh}}}
+
+.journey-card-link { pointer-events: auto; overflow: visible; background: none; box-shadow: none; }
+.journey-card-link[inert] { pointer-events: none; }
+.journey-card-surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+  background: #d9e2d5;
+  box-shadow: 0 12px 25px #151a3024;
+  transition: transform .38s cubic-bezier(.22, 1, .36, 1), box-shadow .38s ease;
+}
+.journey-card-link img { display: block; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+.journey-card-details {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 20px 2px 8px;
+  background: linear-gradient(transparent, #0a2529 66%);
+  color: #fff;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .25s ease, transform .35s cubic-bezier(.22, 1, .36, 1);
+}
+.journey-card-link:is(:hover, :focus-visible) { z-index: 3; }
+.journey-card-link:is(:hover, :focus-visible) .journey-card-surface {
+  transform: translateY(-8px) rotate(-3deg) scale(1.16);
+  box-shadow: 0 16px 30px #151a3055;
+}
+.journey-card-link:is(:hover, :focus-visible) img { transform: scale(1.06); }
+.journey-card-link:is(:hover, :focus-visible) .journey-card-details { opacity: 1; transform: none; }
+.journey-card-link:focus-visible { outline: 2px solid #174b45; outline-offset: 2px; }
+
+@media (hover: none) {
+  .journey-card-details { opacity: 1; transform: none; font-size: 8px; }
+  .journey-card-link:hover .journey-card-surface, .journey-card-link:hover img { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey-card-surface, .journey-card-link img, .journey-card-details { transition: none; }
+  .journey-card-link:is(:hover, :focus-visible) .journey-card-surface,
+  .journey-card-link:is(:hover, :focus-visible) img { transform: none; }
+}

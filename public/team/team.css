@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap');
+.team-page { --ink:#09182c; --display:'Barlow Condensed',Impact,'Arial Narrow',sans-serif; }
+.team-page header {background:#09182c;color:white;border:0}
+.team-page header a {color:inherit}
+.team-page header .brand-light,.team-page header nav a[aria-current] {color:#52e4de}
+.team-page header .nav-cta {background:#fff;color:var(--ink)}
+.makers-hero {background:linear-gradient(90deg,#071529 3%,#071529f5 27%,#0715298c 57%,transparent 85%),url('/assets/collection/studio.webp') center right/cover;color:#fff9ed;padding:clamp(60px,8vw,128px) 5%}
+.makers-hero h1,.team-page .makers h2,.team-page .maker-note h2 {font:800 clamp(58px,7.8vw,120px)/.97 var(--display);letter-spacing:-.035em;margin:0}
+.makers-hero h1:before,.maker strong:after {content:'';display:block;background:#ff715a;width:56px;height:5px;margin-bottom:22px}
+.makers-hero h1 em {color:#58e6df;font-style:normal}
+.makers-hero p,.maker p,.maker-note p {line-height:1.6;max-width:52ch}
+.makers-hero p {max-width:36ch}
+.makers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);padding:clamp(20px,3vw,54px) 4%;background:#faf4ea;color:var(--ink)}
+.maker-photo {position:relative;isolation:isolate;overflow:hidden;background:#eadfcd;aspect-ratio:4/4.6}
+.maker-photo:before {content:'';position:absolute;inset:28% 15% -10% 20%;background:#36d5cc;transform:skew(-25deg);z-index:-1}
+.maker:nth-child(2) .maker-photo:before {background:#ff785f}
+.maker-photo img {width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}
+.team-page .makers h2 {font-size:clamp(32px,3.5vw,60px);text-transform:uppercase;margin:16px 0 6px}
+.maker strong {font:600 clamp(18px,1.55vw,25px)/1.2 var(--display);text-transform:uppercase}
+.maker strong:after {height:3px;width:40px;margin:12px 0}
+.maker-note {background:#f0e1c9;color:var(--ink);padding:4% 5%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.team-page .maker-note h2 {font-size:clamp(34px,4vw,65px)}
+.maker-note a {text-decoration:underline;text-underline-offset:4px}
+.maker-note>a {font:700 26px var(--display);color:#006669;white-space:nowrap}
+@media(max-width:700px){.makers{grid-template-columns:1fr;padding:24px 6%;gap:32px}.makers-hero{background-image:linear-gradient(90deg,#071529ef,#071529b5),url('/assets/collection/studio.webp')}.maker-note{align-items:flex-start;flex-direction:column;padding:30px 6%}}
+@media(prefers-reduced-motion:no-preference){.makers-hero h1{animation:maker-enter .65s ease-out both}.maker-photo img{transition:transform .5s ease-out}.maker:hover img{transform:scale(1.035)}@supports(animation-timeline:view()){.maker{animation:maker-enter linear both;animation-timeline:view();animation-range:entry 0% entry 80%}}}
+@keyframes maker-enter {from{opacity:.35;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
