@@ -90,3 +90,15 @@
  .hero-reveal{top:10%;width:90vw}
  .hero-reveal h2{font-size:32px}
 }
+/* Ambient color stays behind the interactive cards and readable copy. */
+.hero-stage{isolation:isolate}
+.hero-stage:before,.hero-stage:after{content:'';position:absolute;inset:-15%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 25% 35%,#b9ddd54d,transparent 42%),radial-gradient(ellipse at 75% 65%,#dfc6b938,transparent 45%)}
+.hero-stage:after{background:radial-gradient(ellipse at 65% 25%,#c5c8e040,transparent 40%);opacity:.7}
+.hero-reveal{top:8%}
+.hero-reveal h2{margin-bottom:22px}
+.hero-reveal p:not(.eyebrow){margin-bottom:24px}
+@media(prefers-reduced-motion:no-preference){
+ .hero-stage:before{animation:ambient-drift 20s ease-in-out infinite alternate}
+ .hero-stage:after{animation:ambient-drift 26s ease-in-out infinite alternate-reverse}
+}
+@keyframes ambient-drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.08)}}
