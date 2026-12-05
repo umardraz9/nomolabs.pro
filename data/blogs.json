@@ -1,0 +1,98 @@
+[
+  {
+    "id": "post-broken-marches",
+    "slug": "inside-the-broken-marches",
+    "title": "Inside the Broken Marches: Designing The Flooded Pass",
+    "subtitle": "How rising water, bridge levers, and careful pacing turned Chapter II into a tactical crossing.",
+    "excerpt": "How water levels, canyon sightlines, and quiet pacing shaped our most atmospheric chapter yet.",
+    "category": "Devlog",
+    "tags": [
+      "The Last Caravan",
+      "Level Design",
+      "Indie Dev"
+    ],
+    "authorName": "M Umar Hassan",
+    "authorRole": "Programming (Engineering)",
+    "authorAvatar": "/assets/team/portrait-2.webp",
+    "coverImage": "/games/the-last-caravan/assets/chapter-2.webp",
+    "status": "published",
+    "featured": true,
+    "readTime": "5 min read",
+    "content": "## River currents that tell a story\n\nWhen players enter **The Flooded Pass** in Chapter II of *The Last Caravan*, the river is never just static scenery. Rising water, broken timber spans, and distant watchtower beacons give every step across the valley a clear physical stake.\n\nOur goal was to make sure players could read the terrain before committing the wagon and horse to a crossing. Instead of surprising players with hidden traps, every hazard is visible upstream.\n\n## Balancing bridge mechanics and caravan pacing\n\n> Every crossing should feel earned—players need time to read the river before the Flood Warden closes in.\n\nEarly prototypes punished crossing mistakes too quickly. By giving the bridge lever clear visual telegraphs and tying enemy pressure to the rhythm of the crossing, every arrow shared with Mara and every dodge roll feels deliberate.\n\n### Three rules we kept across Chapter II\n\n- **Clear sightlines first:** Players see stranded travelers and the watchtower beacon before the first encounter escalates.\n- **Protect the wagon, not just yourself:** Positioning matters as much as raw damage—especially around the Flood Warden.\n- **Reward preparation:** Gold and Silver earned at village stops carry directly into arrows, coats, and boots for the road ahead.\n\n![Facing the Flood Warden at the crossing](/games/the-last-caravan/assets/flood.png)\n\n## Looking ahead to Chapter III and beyond\n\nWith *The Last Caravan* available for Windows on itch.io and Android in closed testing, feedback from players navigating The Flooded Pass is already shaping how we tune later chapters like *The Blackpine Convoy* and *The Hollow Bell*.",
+    "createdAt": "2026-12-02T10:00:00.000Z",
+    "updatedAt": "2026-12-02T10:00:00.000Z",
+    "publishedAt": "2026-12-02T10:00:00.000Z"
+  },
+  {
+    "id": "post-alphabet-beach-phonics",
+    "slug": "alphabet-beach-phonics-through-play",
+    "title": "How Alphabet Beach Makes Phonics Playful for Ages 4–8",
+    "subtitle": "Combining tropical platforming, gentle audio cues, and zero ads into a calm early-reading adventure.",
+    "excerpt": "Designing 30 island levels where letter recognition, phonics, and early spelling grow naturally out of play.",
+    "category": "Education",
+    "tags": [
+      "Alphabet Beach",
+      "Kids Learning",
+      "Phonics"
+    ],
+    "authorName": "Uzair Akram",
+    "authorRole": "Production & Management",
+    "authorAvatar": "/assets/team/portrait-1.webp",
+    "coverImage": "/games/alphabet-beach/assets/letter-discovery.webp",
+    "status": "published",
+    "featured": false,
+    "readTime": "4 min read",
+    "content": "## Play first, drills never\n\nYoung learners lose interest the moment a game feels like a worksheet in disguise. When we started planning **Alphabet Beach**, we asked a simple question: *what if practicing letters felt like exploring a sunny island?*\n\nAcross five distinct islands—starting on the beach and progressing through Phonics Cove, Word Bay, Reading Reef, and Treasure Island—children build confidence step by step.\n\n## Four ways kids learn as they jump\n\n- **Letter recognition:** Spot and collect target letters across forgiving tropical platforms.\n- **Phonics:** Hear spoken letter sounds and connect them immediately to everyday words.\n- **Early spelling:** Complete familiar three-letter words like `CAT`, `SUN`, and `PIG` in Word Bay.\n- **Early reading:** Match short, friendly sentences to illustrations in Reading Reef.\n\n> A calm, ad-free space lets kids focus on curiosity instead of pop-ups or timers.\n\n## Built for offline focus\n\nBecause **Alphabet Beach** is designed for ages 4–8, there are no ads, no accounts required, and full offline play on Windows—with Google Play coming soon.",
+    "createdAt": "2026-11-26T09:00:00.000Z",
+    "updatedAt": "2026-11-26T09:00:00.000Z",
+    "publishedAt": "2026-11-26T09:00:00.000Z"
+  },
+  {
+    "id": "post-super-tasker-quests",
+    "slug": "turning-chores-into-quests-super-tasker",
+    "title": "Turning Everyday Chores Into Quests in Super Tasker",
+    "subtitle": "How missions, photo proof, and parent-chosen rewards turn daily routines into shared family wins.",
+    "excerpt": "Behind the design of Super Tasker: balancing playful kid quests with calm, practical parent controls.",
+    "category": "App Design",
+    "tags": [
+      "Super Tasker",
+      "Android",
+      "Family App"
+    ],
+    "authorName": "Asghar Abbas",
+    "authorRole": "Quality Assurance (QA) & Testing",
+    "authorAvatar": "/assets/team/portrait-3.webp",
+    "coverImage": "/super-tasker/assets/adventure-hero.webp",
+    "status": "published",
+    "featured": false,
+    "readTime": "4 min read",
+    "content": "## Making the bed shouldn't feel like a battle\n\nEvery parent knows the friction of repeating the same morning checklist: make the bed, pack the school bag, tidy up toys. **Super Tasker** reframes those everyday routines as bite-sized missions with clear beginnings and celebratory endings.\n\n## Two perspectives, one shared rhythm\n\nDuring QA and family playtesting, we focused closely on keeping both sides of the app effortless:\n\n- **For kids:** A bright Quest Board showing today's missions, coin and XP rewards, and a simple way to submit completed work.\n- **For parents:** Quick recurring schedules, optional single or before-and-after photo proof, and full control over which family rewards appear in the vault.\n\n> Rewards mean more when families choose them together—like picking Friday's movie or planning a weekend picnic.\n\n## Privacy and trust by design\n\nMission proof photos stay strictly inside the family—never shown on public leaderboards—and families can try the Family Plan for a full month without entering a payment method upfront.",
+    "createdAt": "2026-11-19T14:30:00.000Z",
+    "updatedAt": "2026-11-19T14:30:00.000Z",
+    "publishedAt": "2026-11-19T14:30:00.000Z"
+  },
+  {
+    "id": "post-three-person-studio",
+    "slug": "building-small-worlds-three-person-team",
+    "title": "Building Small Worlds With a Three-Person Team",
+    "subtitle": "Why NomoLabs works across both story-driven games and everyday apps—and what we're exploring next.",
+    "excerpt": "How a compact three-person studio plans, builds, and tests multiple worlds without losing craft.",
+    "category": "Studio",
+    "tags": [
+      "NomoLabs",
+      "Indie Studio",
+      "Behind the Scenes"
+    ],
+    "authorName": "Uzair Akram",
+    "authorRole": "Production & Management",
+    "authorAvatar": "/assets/team/portrait-1.webp",
+    "coverImage": "/assets/collection/studio.webp",
+    "status": "published",
+    "featured": false,
+    "readTime": "5 min read",
+    "content": "## Curiosity as a studio compass\n\nAt **NomoLabs**, we never wanted to lock ourselves into a single template. Some ideas want a five-chapter wagon journey through the Broken Marches; others want a gentle phonics island or a family chore app.\n\nKeeping our core team small—**Uzair Akram** on production, **M Umar Hassan** on engineering, and **Asghar Abbas** on QA & testing—means every conversation moves directly from idea to playable build.\n\n## What guides every release\n\n1. **Room to explore:** Let different ideas take the shape they need, whether game or app.\n2. **The details matter:** Sweat the small things—how a button responds on a phone, or how an archer shares arrows in battle.\n3. **Made to connect:** Listen closely to players and families, and fold their feedback into the very next update.\n\n## What's coming next\n\nAlongside ongoing updates to *The Last Caravan*, *Alphabet Beach*, and *Super Tasker*, we're actively shaping **Nomo Runner**, **Missile Dodge**, and **Color Draw**—and we'll share every milestone right here in the NomoLabs Journal.",
+    "createdAt": "2026-11-12T08:00:00.000Z",
+    "updatedAt": "2026-11-12T08:00:00.000Z",
+    "publishedAt": "2026-11-12T08:00:00.000Z"
+  }
+]

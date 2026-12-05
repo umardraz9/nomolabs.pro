@@ -27,3 +27,10 @@ No analytics, contact form, ad SDK, or fabricated store buttons are added.
 `/about/`, `/team/`, and `/contact/` use the shared header/footer and have unique SEO metadata, canonical URLs and sitemap entries. Edit `src/team.json` to update confirmed names/roles. `npm run build` regenerates these pages with `scripts/pages.mjs`. Team WebPs preserve transparent alpha; PNG masters and the imagegen prompt are saved in `src/team-originals/` outside the deployed files. Contact links open the visitor's email app and the copy button copies the confirmed email; this website does not send messages itself or verify mailbox delivery.
 
 Browser validation: 320, 390, 768, 1440px; navigation stays visible, no page overflow, portraits load, contact copy works, FAQs expand. Production deployment and the primary public routes were reverified on 17 November 2026.
+
+## Blog & Blog Studio (`/blog/` & `/admin/`)
+
+- **Public Blog (`/blog/` & `/blog/<slug>`):** Full-width editorial journal with category filtering, search, featured story card, 4-column article grid, reading progress bar, table of contents rail, Markdown rendering, and `BlogPosting` structured data.
+- **Blog Studio Dashboard (`/admin/`):** Protected 3-column CMS (`noindex,nofollow`) with login, live KPI counters, search/status tabs, cover upload/studio asset picker, Markdown formatting toolbar, split live preview, and publish/draft/delete controls.
+- **Local Development:** `npm run build` then `npm run dev` serves the site and `/api/*` endpoints at `http://127.0.0.1:4174`, persisting posts to `data/blogs.json` and uploads to `public/uploads/`. Default local passcode is `nomolabs2026` (or set `ADMIN_PASSWORD` in `.env.local`).
+- **Production Persistence on Vercel:** Set `ADMIN_PASSWORD` and `AUTH_SECRET` in Vercel Environment Variables, plus either **Supabase** (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`) for instant publishing or **GitHub Repo Storage** (`GITHUB_TOKEN`, optional `GITHUB_REPO`).

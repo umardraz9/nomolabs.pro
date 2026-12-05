@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /api/
+Disallow: /blog/post
 
 Sitemap: https://nomolabs.pro/sitemap.xml

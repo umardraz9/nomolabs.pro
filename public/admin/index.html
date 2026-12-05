@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f1f1ed">
+  <title>NomoLabs Blog Studio — Editorial Dashboard</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <section class="auth-screen" id="auth-screen">
+    <form class="auth-card" id="login-form">
+      <div class="studio-brand">
+        <span class="studio-monogram" aria-hidden="true">n</span>
+        <div>
+          <strong>nomolabs</strong>
+          <small>BLOG STUDIO</small>
+        </div>
+      </div>
+      <h1>Editorial Sign In</h1>
+      <p>Write, preview, and publish articles directly to the NomoLabs Journal.</p>
+
+      <div class="field">
+        <label for="login-editor">Author profile</label>
+        <select id="login-editor">
+          <option value="Uzair Akram">Uzair Akram — Production &amp; Management</option>
+          <option value="M Umar Hassan">M Umar Hassan — Programming (Engineering)</option>
+          <option value="Asghar Abbas">Asghar Abbas — Quality Assurance (QA)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="login-password">Studio passcode</label>
+        <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter studio passcode" required>
+      </div>
+
+      <button class="btn primary" type="submit" style="width:100%">Enter Blog Studio ↗</button>
+      <p class="error-msg" id="login-error" role="alert"></p>
+      <div class="auth-hint" id="login-hint" hidden></div>
+    </form>
+  </section>
+
+  <div class="studio-shell" id="studio-shell" hidden>
+    <aside class="sidebar" aria-label="Studio navigation">
+      <div class="studio-brand">
+        <span class="studio-monogram" aria-hidden="true">n</span>
+        <div>
+          <strong>nomolabs</strong>
+          <small>BLOG STUDIO</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="editor" data-filter="all">
+          <span>All Posts</span><span class="badge" id="nav-count-all">0</span>
+        </button>
+        <button type="button" class="nav-item" id="btn-new-post">
+          <span>+ New Post</span>
+        </button>
+        <button type="button" class="nav-item" data-view="editor" data-filter="draft">
+          <span>Drafts</span><span class="badge" id="nav-count-draft">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="categories">
+          <span>Categories</span>
+        </button>
+        <button type="button" class="nav-item" data-view="media">
+          <span>Media</span>
+        </button>
+        <button type="button" class="nav-item" data-view="settings">
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="editor-user">
+          <img id="active-user-avatar" src="/assets/team/portrait-1.webp" alt="" width="34" height="34">
+          <div>
+            <strong id="active-user-name">Uzair Akram</strong>
+            <span id="active-user-role">Studio Editor</span>
+          </div>
+        </div>
+        <div class="sidebar-links">
+          <a href="/blog/" target="_blank" rel="noopener">View Live Blog ↗</a>
+          <button type="button" id="btn-logout">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="feed-column" aria-label="Posts list">
+      <div class="kpi-row">
+        <div class="kpi-box"><strong id="kpi-total">0</strong><span>Posts</span></div>
+        <div class="kpi-box"><strong id="kpi-live">0</strong><span>Live</span></div>
+        <div class="kpi-box"><strong id="kpi-drafts">0</strong><span>Drafts</span></div>
+      </div>
+
+      <div class="feed-search">
+        <input id="feed-search-input" type="search" placeholder="Search posts...">
+      </div>
+
+      <div class="feed-tabs" role="tablist">
+        <button type="button" class="active" data-feed-filter="all">All</button>
+        <button type="button" data-feed-filter="published">Published</button>
+        <button type="button" data-feed-filter="draft">Drafts</button>
+      </div>
+
+      <div class="posts-list" id="posts-list"></div>
+    </section>
+
+    <main class="workspace-column">
+      <div id="view-editor">
+        <div class="editor-topbar">
+          <div class="sync-state">
+            <span class="sync-dot" id="sync-dot"></span>
+            <span id="sync-label">Ready</span>
+          </div>
+          <div class="topbar-actions">
+            <label class="btn" style="gap:6px">
+              <input type="checkbox" id="field-featured"> Featured
+            </label>
+            <a class="btn" id="btn-view-post" href="/blog/" target="_blank" rel="noopener">Open Post ↗</a>
+            <button type="button" class="btn danger" id="btn-delete-post">Delete</button>
+            <button type="button" class="btn" id="btn-save-draft">Save Draft</button>
+            <button type="button" class="btn primary" id="btn-publish-post">Publish Post ↗</button>
+          </div>
+        </div>
+
+        <div class="editor-canvas">
+          <div class="cover-banner">
+            <img id="cover-preview" src="/assets/collection/studio.webp" alt="Post cover preview">
+            <div class="cover-actions">
+              <label class="btn">
+                Upload Cover
+                <input type="file" id="cover-file-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              </label>
+              <button type="button" class="btn" id="btn-pick-media">Choose Studio Asset</button>
+            </div>
+          </div>
+
+          <div>
+            <input class="title-input" id="field-title" type="text" placeholder="Article title...">
+            <input class="subtitle-input" id="field-subtitle" type="text" placeholder="Short subtitle or deck shown below the headline...">
+          </div>
+
+          <div class="meta-grid">
+            <div class="field">
+              <label for="field-category">Category</label>
+              <input id="field-category" list="category-suggestions" placeholder="Devlog">
+              <datalist id="category-suggestions">
+                <option value="Devlog"></option>
+                <option value="Education"></option>
+                <option value="App Design"></option>
+                <option value="Studio"></option>
+              </datalist>
+            </div>
+
+            <div class="field">
+              <label for="field-author">Author</label>
+              <select id="field-author">
+                <option value="Uzair Akram">Uzair Akram</option>
+                <option value="M Umar Hassan">M Umar Hassan</option>
+                <option value="Asghar Abbas">Asghar Abbas</option>
+              </select>
+            </div>
+
+            <div class="field span-2">
+              <label for="field-slug">URL Slug (/blog/...)</label>
+              <input id="field-slug" type="text" placeholder="auto-generated-from-title">
+            </div>
+
+            <div class="field span-2">
+              <label for="field-tags">Tags (comma separated)</label>
+              <input id="field-tags" type="text" placeholder="The Last Caravan, Level Design, Indie Dev">
+            </div>
+
+            <div class="field span-2">
+              <label for="field-cover-url">Cover Image URL</label>
+              <input id="field-cover-url" type="text" placeholder="/games/the-last-caravan/assets/chapter-2.webp">
+            </div>
+
+            <div class="field span-2" style="grid-column:1/-1">
+              <label for="field-excerpt">Card Excerpt &amp; SEO Description</label>
+              <input id="field-excerpt" type="text" placeholder="Brief summary displayed on blog cards and search snippets...">
+            </div>
+          </div>
+
+          <div>
+            <div class="toolbar-bar">
+              <div class="format-buttons" id="format-buttons">
+                <button type="button" data-md="h2" title="Heading 2">H2</button>
+                <button type="button" data-md="h3" title="Heading 3">H3</button>
+                <button type="button" data-md="bold" title="Bold">B</button>
+                <button type="button" data-md="italic" title="Italic"><em>I</em></button>
+                <button type="button" data-md="quote" title="Pull Quote">”</button>
+                <button type="button" data-md="list" title="Bullet List">• List</button>
+                <button type="button" data-md="link" title="Link">Link</button>
+                <button type="button" data-md="image" title="Image">Image</button>
+                <button type="button" data-md="code" title="Code Block">&lt;/&gt;</button>
+              </div>
+              <label class="split-toggle">
+                <input type="checkbox" id="toggle-split-preview" checked>
+                Split Preview
+              </label>
+            </div>
+            <div class="editor-panes split" id="editor-panes">
+              <textarea class="markdown-input" id="field-content" placeholder="Write your story in Markdown..."></textarea>
+              <div class="live-preview article-content" id="live-preview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-view" id="view-categories" hidden>
+        <div class="panel-card">
+          <h2>Categories</h2>
+          <p style="color:var(--muted)">Click a category to filter posts, or type any new category directly in the post editor.</p>
+          <div id="categories-list" style="display:grid;gap:10px;margin-top:16px"></div>
+        </div>
+      </div>
+
+      <div class="panel-view" id="view-media" hidden>
+        <div class="panel-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <div>
+              <h2>Media Library</h2>
+              <p style="color:var(--muted);margin:0">Upload new cover artwork or apply existing NomoLabs studio visuals to the active post.</p>
+            </div>
+            <label class="btn primary">
+              + Upload Image
+              <input type="file" id="media-upload-input" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            </label>
+          </div>
+          <div class="media-grid" id="media-grid"></div>
+        </div>
+      </div>
+
+      <div class="panel-view" id="view-settings" hidden>
+        <div class="panel-card">
+          <h2>Storage &amp; Deployment Settings</h2>
+          <p id="storage-status-text" style="color:var(--muted);line-height:1.6"></p>
+          <h3 style="margin:20px 0 8px;font-size:15px">Vercel Environment Variables</h3>
+          <pre class="code-snippet"># Required in Vercel Production
+ADMIN_PASSWORD=your-strong-studio-passcode
+AUTH_SECRET=any-long-random-string
+
+# Option A: Supabase (Recommended for instant live publishing)
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+
+# Option B: GitHub Repo Storage (No external database needed)
+GITHUB_TOKEN=ghp_your_repo_token
+GITHUB_REPO=umardraz9/nomolabs.pro</pre>
+          <h3 style="margin:20px 0 8px;font-size:15px">Supabase Table SQL (if using Option A)</h3>
+          <pre class="code-snippet">create table if not exists blog_posts (
+  id text primary key,
+  slug text unique not null,
+  title text not null,
+  subtitle text default '',
+  excerpt text default '',
+  category text default 'Studio',
+  tags jsonb default '[]'::jsonb,
+  author_name text default 'Uzair Akram',
+  author_role text default '',
+  author_avatar text default '',
+  cover_image text default '',
+  status text default 'draft',
+  featured boolean default false,
+  read_time text default '4 min read',
+  content text default '',
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  published_at timestamptz
+);</pre>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
