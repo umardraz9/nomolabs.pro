@@ -8,6 +8,7 @@ const STATIC_ROUTES = [
   { path: 'contact/', changefreq: 'monthly', priority: '0.7' },
   { path: 'super-tasker/', changefreq: 'monthly', priority: '0.8' },
   { path: 'games/alphabet-beach/', changefreq: 'monthly', priority: '0.8' },
+  { path: 'games/alphabet-beach/privacy/', changefreq: 'yearly', priority: '0.4' },
   { path: 'games/the-last-caravan/', changefreq: 'monthly', priority: '0.8' },
   { path: 'games/the-last-caravan/support', changefreq: 'monthly', priority: '0.5' },
   { path: 'games/the-last-caravan/privacy', changefreq: 'yearly', priority: '0.4' },

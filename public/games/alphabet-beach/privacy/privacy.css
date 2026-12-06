@@ -1,0 +1,36 @@
+.beach-privacy-page > header {
+  height: auto;
+  min-height: 112px;
+  padding-block: 20px;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-color: #f7d28b3b;
+}
+.beach-privacy-page .brand { gap: 12px; font-size: 24px; letter-spacing: -.5px; }
+.beach-privacy-page .brand img { border-radius: 10px; }
+.beach-privacy-page > header nav { flex-wrap: wrap; gap: 8px 24px; }
+.beach-privacy-page a:focus-visible { outline-color: #ffda84; }
+.beach-policy { width: min(76ch, calc(100% - 48px)); margin-inline: auto; padding-block: 56px 80px; }
+.beach-policy-intro > a { display: inline-flex; align-items: center; min-height: 44px; }
+.beach-policy h1 { margin: 22px 0 16px; font: 700 clamp(2.8rem, 8vw, 4.5rem)/1.05 var(--serif); letter-spacing: -.035em; }
+.beach-policy h2 { margin: 0 0 16px; font: 700 clamp(1.65rem, 4vw, 2.15rem)/1.2 var(--serif); letter-spacing: -.02em; }
+.beach-policy p, .beach-policy li { line-height: 1.75; }
+.beach-policy p { margin: 0 0 18px; }
+.beach-policy a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.beach-policy a:hover { color: #ffda84; }
+.beach-policy .beach-policy-date { color: #c1d7cc; font-size: .925rem; }
+.beach-policy-summary { padding: 20px 0; border-block: 1px solid #f7d28b66; color: #ffda84; font-size: 1.15rem; font-weight: 600; }
+.beach-policy-contents { display: flex; flex-wrap: wrap; gap: 0 24px; padding-block: 12px 24px; }
+.beach-policy-contents a { display: inline-flex; align-items: center; min-height: 44px; }
+.beach-policy section { padding-block: 32px 14px; border-top: 1px solid #f7d28b3b; scroll-margin-top: 24px; }
+.beach-policy section.beach-policy-purchase { margin-block: 20px; padding: 28px; border: 1px solid #f7d28b66; border-radius: 16px; background: #143437; }
+.beach-policy-purchase h2 { color: #ffda84; }
+.beach-policy ul { padding-left: 24px; margin: 0 0 20px; }
+.beach-policy li + li { margin-top: 10px; }
+.beach-policy code { overflow-wrap: anywhere; font-size: .9em; }
+@media (max-width: 700px) {
+  .beach-privacy-page > header { padding: 16px; gap: 12px; }
+  .beach-privacy-page .brand { font-size: 22px; }
+  .beach-policy { width: calc(100% - 32px); padding-block: 32px 48px; }
+  .beach-policy section.beach-policy-purchase { padding: 20px; }
+}
