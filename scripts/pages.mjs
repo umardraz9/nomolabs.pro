@@ -128,6 +128,7 @@ await writeFile(
     'contact/',
     'super-tasker/',
     'games/alphabet-beach/',
+    'games/alphabet-beach/privacy/',
     'games/the-last-caravan/',
     'games/the-last-caravan/support',
     'games/the-last-caravan/privacy',
