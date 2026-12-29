@@ -1,5 +1,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { buildRssXml } from '../api/rss.js';
+import { escapeHtml } from '../public/blog/markdown.js';
+import { storyCards } from '../public/stories.js';
 
 const email = 'support@nomolabs.pro';
 let home = await readFile('public/index.html', 'utf8');
@@ -21,10 +23,6 @@ if (!home.includes('href="/blog/">BLOG</a>')) {
 }
 home = home.replaceAll('/games/the-last-caravan/support.html', '/games/the-last-caravan/support');
 home = home.replace('<a class="text-link" href="#collection">Explore what we’re making ↗</a>', '<a class="text-link" href="/about/">Get to know our studio ↗</a>');
-if (!home.includes('/pages.css')) {
-  home = home.replace('</head>', '<link rel="stylesheet" href="/pages.css"></head>');
-}
-await writeFile('public/index.html', home);
 
 const header = home.match(/<header>[\s\S]*?<\/header>/)[0];
 const footer = home
@@ -33,6 +31,14 @@ const footer = home
   .replaceAll('href="#studio"', 'href="/about/"');
 
 const team = JSON.parse(await readFile('src/team.json', 'utf8'));
+const homeTeam = team.map((person, index) => `
+        <article>
+          <div class="portrait"><img src="/assets/team/portrait-${index + 1}.webp" alt="" loading="lazy"></div>
+          <h3>${escapeHtml(person.name)}</h3>
+          <p>${escapeHtml(person.role)}</p>
+        </article>`).join('');
+home = home.replace(/<!-- team -->[\s\S]*?<!-- \/team -->/, () => `<!-- team -->${homeTeam}
+      <!-- /team -->`);
 const portraitCards = team
   .map(
     (p, i) =>
@@ -62,6 +68,9 @@ const pages = {
 for (const [slug, p] of Object.entries(pages)) {
   let head = home.match(/<head>[\s\S]*?<\/head>/)[0];
   head = head
+    .replace('<link rel="stylesheet" href="/playroom.css"><script src="/playroom.js" defer></script>',
+      '<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/refined.css"><link rel="stylesheet" href="/pages.css">')
+    .replace('#d2bafa', '#f1f1ed')
     .replace(/<title>.*?<\/title>/, `<title>${p.title}</title>`)
     .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${p.description}">`)
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="https://nomolabs.pro/${slug}/">`)
@@ -116,6 +125,10 @@ try {
   // optional
 }
 
+home = home.replace(/<!-- stories -->[\s\S]*?<!-- \/stories -->/, () =>
+  `<!-- stories -->${storyCards(blogPosts)}
+    <!-- /stories -->`);
+await writeFile('public/index.html', home);
 await writeFile('public/rss.xml', buildRssXml(blogPosts));
 
 await writeFile(
