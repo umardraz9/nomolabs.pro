@@ -330,7 +330,7 @@ header:after {
   left: 46.4%;
   animation-delay: -0.32s;
 }
-.far {
+.coin.far {
   width: 2.45%;
   top: 51.5%;
   left: 52.15%;
@@ -847,7 +847,7 @@ header:after {
   right: -2%;
   top: 14%;
 }
-.phone {
+.screens .phone {
   position: absolute;
   background: #dff0fd;
   border: 1.4cqw solid var(--ink);
@@ -859,7 +859,7 @@ header:after {
   border-radius: 6.4cqw;
   overflow: hidden;
 }
-.phone:before {
+.screens .phone:before {
   content: '';
   position: absolute;
   width: 27%;
@@ -870,18 +870,18 @@ header:after {
   border-radius: 3cqw;
   z-index: 1;
 }
-.phone.first {
+.screens .phone.first {
   top: 17%;
   right: 51%;
   transform: rotate(-8deg);
   z-index: 2;
 }
-.phone.last {
+.screens .phone.last {
   top: 10%;
   right: 9%;
   transform: rotate(8deg);
 }
-.phone img {
+.screens .phone img {
   width: 104.4%;
   margin: -17.5% 0 0 -2.2%;
   clip-path: inset(14.8% 0 0);
@@ -1600,11 +1600,11 @@ footer :focus-visible {
     bottom: 23%;
     -webkit-text-stroke-width: 1px;
   }
-  .phone.first {
+  .screens .phone.first {
     top: 18%;
     right: 50%;
   }
-  .phone.last {
+  .screens .phone.last {
     top: 6%;
     right: 7%;
   }

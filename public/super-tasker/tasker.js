@@ -51,6 +51,15 @@ function updatePause() {
 }
 showcase.querySelectorAll('[data-move]').forEach(button => button.addEventListener('click', () => show(active + Number(button.dataset.move))));
 dots.forEach(dot => dot.addEventListener('click', () => show(Number(dot.dataset.slide))));
+document.querySelectorAll('.devices .phone').forEach(preview => {
+  preview.addEventListener('click', () => {
+    const src = preview.querySelector('img').src;
+    const index = phones.findIndex(phone => phone.querySelector('img').src === src);
+    if (index < 0) return;
+    stage.focus({ preventScroll: true });
+    show(index);
+  });
+});
 pauseButton.addEventListener('click', () => { paused = !paused; updatePause(); });
 stage.addEventListener('pointerdown', event => {
   pointerStart = event.clientX;

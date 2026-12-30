@@ -222,6 +222,34 @@ async function interactions(width) {
   await open('/super-tasker/');
   await page.locator('[data-move="1"]').click();
   await page.locator('[data-slide="1"][aria-current="true"]').waitFor();
+  const preview = page.locator('.devices .phone').last();
+  await preview.click();
+  await page.locator('[data-slide="3"][aria-current="true"]').waitFor();
+  const phoneImages = page.locator('.devices .phone, .carousel-stage .phone');
+  assert.equal(await phoneImages.count(), 12);
+  await phoneImages.evaluateAll(async (frames) => {
+    for (const frame of frames) {
+      const screen = frame.querySelector('.screen');
+      const image = screen.querySelector('img');
+      image.loading = 'eager';
+      await image.decode();
+      const ratio = frame.offsetWidth / frame.offsetHeight;
+      if (
+        ratio < 0.54 ||
+        ratio > 0.57 ||
+        screen.offsetLeft !== 0 ||
+        screen.offsetWidth !== frame.clientWidth ||
+        screen.offsetHeight > frame.clientHeight ||
+        Math.abs(
+          image.offsetWidth / image.offsetHeight - image.naturalWidth / image.naturalHeight
+        ) > 0.01
+      ) {
+        throw new Error('Incorrect phone fit for ' + image.src);
+      }
+    }
+  });
+  await page.locator('[data-slide="5"]').click();
+  await page.locator('.phone.active .screen-tall').waitFor();
   await page.locator('.shot').first().click();
   await page.locator('#lightbox[open]').waitFor();
   await page.locator('#lightbox .close').click();

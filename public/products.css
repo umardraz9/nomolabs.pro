@@ -290,37 +290,6 @@ html:has(.reel dialog[open]) {
   background-image: url(/assets/playroom/coin.webp);
   animation: bob 4s ease-in-out infinite alternate;
 }
-.devices {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding-bottom: 1vw;
-}
-.devices img {
-  width: 35%;
-  aspect-ratio: 9/19;
-  object-fit: cover;
-  object-position: top;
-  border: clamp(5px, 0.58vw, 9px) solid var(--ink);
-  border-radius: 17% / 8%;
-  transform: rotate(-10deg) translateY(4%);
-  box-shadow:
-    0 4px 0 #5d3e83,
-    0 20px 34px #3b155547;
-}
-.devices img + img {
-  transform: rotate(9deg) translateY(-3%);
-  position: relative;
-}
-.devices ~ .spark {
-  top: 4%;
-  left: 0;
-}
-.devices ~ .token {
-  right: 2%;
-  bottom: 10%;
-}
 .section,
 .beach-section {
   padding-block: var(--gutter);
@@ -840,9 +809,6 @@ html:has(.reel dialog[open]) {
   }
   .guide {
     padding: 15px 0;
-  }
-  .devices img {
-    width: 32%;
   }
   .handheld {
     width: 94%;
