@@ -1,38 +1,17 @@
-const header = document.querySelector('header');
-const nav = header.querySelector('nav');
-const menu = document.createElement('button');
-menu.type = 'button';
-menu.className = 'menu';
-menu.setAttribute('aria-label', 'Navigation menu');
-menu.setAttribute('aria-expanded', 'false');
-nav.id = 'main-nav';
-menu.setAttribute('aria-controls', nav.id);
-header.insertBefore(menu, nav);
-
-menu.addEventListener('click', () => {
-  menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
-});
-document.addEventListener('click', (event) => {
-  if (event.target !== menu) menu.setAttribute('aria-expanded', 'false');
-});
-header.addEventListener('focusout', (event) => {
-  if (!header.contains(event.relatedTarget)) menu.setAttribute('aria-expanded', 'false');
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    menu.setAttribute('aria-expanded', 'false');
-    menu.focus();
-  }
-});
-
 const hero = document.querySelector('.hero');
 const nomo = hero.querySelector('.nomo');
+const body = nomo.querySelector('.float');
 const eyes = nomo.querySelector('.eyes');
 const arm = nomo.querySelector('.arm');
+const glove = arm.querySelector('.glove');
 const mouth = nomo.querySelector('.mouth');
 const scenery = hero.querySelector('.scenery');
 const bubble = hero.querySelector('.bubble');
 const sound = hero.querySelector('.sound');
+const enableVoice = document.createElement('button');
+enableVoice.type = 'button';
+enableVoice.textContent = 'Click to hear me';
+enableVoice.addEventListener('click', hi);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const lines = [
   ['hello', 'Hey there! I’m Nomo!'],
@@ -42,94 +21,159 @@ const lines = [
   ['tickles', 'Hehe, that tickles!']
 ];
 const voice = new Audio();
-let soundEnabled = false;
+let muted = false;
+let unlocked = false;
+let currentClip;
 let lineIndex = 0;
 let clearBubble;
 let audioContext;
 let analyser;
 let mouthFrame;
 let waving;
+let lipMotion;
 let trackingFrame;
 let pointer;
 
-function wave() {
-  if (reducedMotion.matches) return;
-  waving?.cancel();
-  waving = arm.animate(
-    [0, 15, -7, 14, -6, 11, 0].map((angle) => ({ transform: 'rotate(' + angle + 'deg)' })),
-    { duration: 1040, easing: 'ease-in-out' }
+// Ease into each change of direction. The wrist follows the shoulder by ~55 ms.
+const waveTiming = { duration: 1780 };
+const turn = 'cubic-bezier(.37, 0, .63, 1)';
+function swing(part, poses) {
+  return part.animate(
+    poses.map(([offset, angle, depth = 0]) => ({
+      offset,
+      transform: `rotate(${angle}deg) rotateY(${depth}deg)`,
+      easing: turn
+    })),
+    waveTiming
   );
 }
 
-function react() {
-  wave();
-  if (reducedMotion.matches) return;
-  eyes.lastElementChild.animate(
+function wave() {
+  if (reducedMotion.matches || waving?.playState === 'running') return;
+  swing(arm, [
+    [0, -10],
+    [0.075, -14],
+    [0.23, 1],
+    [0.38, -6],
+    [0.52, 0],
+    [0.66, -5],
+    [0.78, -1],
+    [0.94, -11],
+    [1, -10]
+  ]);
+  waving = swing(glove, [
+    [0, 3],
+    [0.1, -6, -6],
+    [0.26, 28, 8],
+    [0.41, -17, -14],
+    [0.55, 27, 9],
+    [0.69, -12, -10],
+    [0.81, 18, 5],
+    [0.96, 1],
+    [1, 3]
+  ]);
+  body.animate(
     [
-      { transform: 'scaleY(1)' },
-      { transform: 'scaleY(.1)', offset: 0.3 },
-      { transform: 'scaleY(.1)', offset: 0.65 },
-      { transform: 'scaleY(1)' }
+      { offset: 0, translate: '0 0', rotate: '0deg', easing: turn },
+      { offset: 0.08, translate: '0 0.6%', rotate: '-0.6deg', easing: turn },
+      { offset: 0.25, translate: '0 -1.8%', rotate: '2.2deg', easing: turn },
+      { offset: 0.45, translate: '0 -0.6%', rotate: '1.1deg', easing: turn },
+      { offset: 0.62, translate: '0 -1.2%', rotate: '1.7deg', easing: turn },
+      { offset: 1, translate: '0 0', rotate: '0deg' }
     ],
-    { duration: 470 }
-  );
-  nomo.animate(
-    [{ translate: '0 0' }, { translate: '0 -3%', rotate: '-2deg' }, { translate: '0 0' }],
-    { duration: 580, easing: 'ease-out' }
+    waveTiming
   );
 }
+
+function loadClip(clip) {
+  if (currentClip === clip) {
+    voice.currentTime = 0;
+    return;
+  }
+  currentClip = clip;
+  voice.src = '/assets/playroom/' + clip + '.mp3';
+}
+voice.preload = 'auto';
+loadClip('hi');
 
 function stopTalking() {
   cancelAnimationFrame(mouthFrame);
+  lipMotion?.cancel();
   nomo.classList.remove('talking');
   mouth.style.removeProperty('transform');
+}
+
+// The short "Hi!" has one open vowel. Keep it visible even with sound disabled.
+function smileHi() {
+  if (reducedMotion.matches) return;
+  lipMotion = mouth.animate(
+    [
+      { offset: 0, transform: 'scale(1)', easing: turn },
+      { offset: 0.22, transform: 'scale(1, .32)', easing: turn },
+      { offset: 0.39, transform: 'scale(.78, 1.2)', easing: turn },
+      { offset: 0.73, transform: 'scale(1.13, .55)', easing: turn },
+      { offset: 1, transform: 'scale(1)' }
+    ],
+    { duration: 940 }
+  );
 }
 
 // Read the actual playback level so the smile closes between words.
 function syncMouth() {
   if (reducedMotion.matches || voice.paused) return;
+  if (currentClip === 'hi') return smileHi();
   if (!analyser || audioContext.state !== 'running') {
     nomo.classList.add('talking');
     return;
   }
   const samples = new Uint8Array(analyser.fftSize);
+  let level = 0;
   function draw() {
     analyser.getByteTimeDomainData(samples);
     let peak = 0;
     for (const value of samples) peak = Math.max(peak, Math.abs(value - 128));
-    const level = Math.min(1, peak / 30);
+    level += (Math.min(1, peak / 30) - level) * 0.4;
     mouth.style.transform = 'scale(' + (1 - level * 0.18) + ',' + (0.3 + level * 0.88) + ')';
     mouthFrame = requestAnimationFrame(draw);
   }
   draw();
 }
 voice.addEventListener('playing', () => {
+  unlocked = true;
+  updateSound();
   stopTalking();
   syncMouth();
 });
 voice.addEventListener('ended', stopTalking);
 voice.addEventListener('waiting', stopTalking);
 
-function setSound(enabled) {
-  soundEnabled = enabled;
+function updateSound() {
+  const enabled = unlocked && !muted;
   sound.setAttribute('aria-pressed', String(enabled));
-  sound.querySelector('.sound-label').textContent = enabled ? 'Sound on' : 'Sound off';
-  if (!enabled) {
-    voice.pause();
-    stopTalking();
-  }
+  sound.querySelector('.sound-label').textContent = muted
+    ? 'Sound off'
+    : enabled
+      ? 'Sound on'
+      : 'Enable sound';
 }
 
 function say(text, clip) {
   clearTimeout(clearBubble);
   bubble.textContent = text;
-  clearBubble = setTimeout(() => {
-    bubble.textContent = '';
-  }, 3100);
-  if (!clip || !soundEnabled) return;
+  clearBubble = setTimeout(
+    () => {
+      bubble.textContent = '';
+    },
+    clip === 'hi' ? 2300 : 3100
+  );
   voice.pause();
   stopTalking();
-  if (window.AudioContext && !audioContext) {
+  if (muted) {
+    if (clip === 'hi') smileHi();
+    return;
+  }
+  // Use plain media playback on hover. Create the analyser only on a user gesture.
+  if (clip !== 'hi' && window.AudioContext && !audioContext) {
     try {
       audioContext = new AudioContext();
       analyser = audioContext.createAnalyser();
@@ -143,30 +187,48 @@ function say(text, clip) {
     }
   }
   if (audioContext?.state === 'suspended') audioContext.resume().catch(() => {});
-  voice.src = '/assets/playroom/' + clip + '.mp3';
+  loadClip(clip);
   voice.play().catch((error) => {
-    if (error.name !== 'AbortError') setSound(false);
+    if (error.name === 'AbortError' || muted || currentClip !== clip || !bubble.textContent) return;
+    unlocked = false;
+    updateSound();
+    if (clip === 'hi') smileHi();
+    if (error.name === 'NotAllowedError') bubble.append(enableVoice);
   });
 }
 
+function hi() {
+  wave();
+  say('Hi!', 'hi');
+}
+
 function greet() {
-  react();
+  if (!unlocked && !muted) return hi();
+  if (currentClip === 'hi' && !voice.paused) return;
+  wave();
+  if (!reducedMotion.matches) {
+    eyes.lastElementChild.animate(
+      [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)' }, { transform: 'scaleY(1)' }],
+      { duration: 410, easing: 'ease-in-out' }
+    );
+  }
   const [clip, text] = lines[lineIndex];
   lineIndex = (lineIndex + 1) % lines.length;
   say(text, clip);
 }
 sound.addEventListener('click', () => {
-  setSound(!soundEnabled);
-  if (soundEnabled) {
-    lineIndex = 0;
-    greet();
-  }
+  muted = unlocked && !muted;
+  updateSound();
+  if (muted) {
+    voice.pause();
+    stopTalking();
+  } else hi();
 });
 nomo.addEventListener('click', greet);
 nomo.addEventListener('pointerenter', (event) => {
-  if (event.pointerType !== 'mouse' || !voice.paused) return;
-  wave();
-  say('Hi! I’m Nomo.');
+  if (event.pointerType !== 'mouse' || waving?.playState === 'running') return;
+  if (!voice.paused) return wave();
+  hi();
 });
 
 function resetPose() {
@@ -196,7 +258,7 @@ reducedMotion.addEventListener('change', () => {
   resetPose();
   stopTalking();
   if (reducedMotion.matches) {
-    for (const target of [nomo, arm, eyes.lastElementChild]) {
+    for (const target of [nomo, body, arm, glove, eyes.lastElementChild]) {
       for (const animation of target.getAnimations()) animation.cancel();
     }
   }
@@ -207,7 +269,6 @@ if (!reducedMotion.matches) {
     duration: 850,
     easing: 'ease-out'
   });
-  wave();
 }
 
 function leaveHero() {
@@ -220,19 +281,9 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) leaveHero();
 });
 if ('IntersectionObserver' in window) {
-  let visible = false;
-  const observer = new IntersectionObserver(
-    ([entry]) => {
-      if (visible && entry.intersectionRatio < 0.84 && entry.boundingClientRect.top < 0) {
-        visible = false;
-        wave();
-      } else if (entry.intersectionRatio >= 0.84) {
-        visible = true;
-      }
-      if (!entry.isIntersecting) leaveHero();
-    },
-    { threshold: [0, 0.84] }
-  );
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) leaveHero();
+  });
   observer.observe(nomo);
 }
 
@@ -247,4 +298,5 @@ async function refreshStories() {
   document.querySelector('.news').innerHTML = cards;
   document.querySelector('.journal').hidden = !cards;
 }
-if (location.protocol !== 'file:') refreshStories().catch(() => {});
+if (document.querySelector('.journal') && location.protocol !== 'file:')
+  refreshStories().catch(() => {});

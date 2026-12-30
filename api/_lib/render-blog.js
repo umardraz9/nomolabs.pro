@@ -195,3 +195,10 @@ export async function renderBlogPostHtml(post, allPosts = []) {
 
   return html;
 }
+
+export async function renderMissingPostHtml() {
+  const template = await readTemplate('post.html');
+  return template
+    .replace(/<title>.*?<\/title>/, '<title>Article not found — NomoLabs</title>')
+    .replace(/<main id="main">[\s\S]*?<\/main>/, "<main id=\"main\"><section class=\"sky\"><div class=\"sky-layout container\"><div class=\"sky-copy\"><h1>Story not found.</h1><p>This article may have moved or been unpublished.</p><a class=\"button\" href=\"/blog/\">All studio stories ↗</a></div><div class=\"sky-art\"><img class=\"sky-mascot\" src=\"/assets/playroom/reader.webp\" alt=\"\"></div></div><div class=\"edge\"></div></section></main>");
+}

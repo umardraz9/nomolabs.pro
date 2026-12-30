@@ -1,8 +1,12 @@
 # NomoLabs website
 
-Modern static studio homepage inspired by the supplied numolabs.ai reference, with original studio copy and a six-product collection. Actual Caravan artwork is used; the other card visuals are clearly labelled illustrations. Filter buttons work without navigation. The existing Caravan page is preserved at `/games/the-last-caravan/`.
+The Playroom theme connects the studio homepage, collection, product pages, journal, policies, support and Blog Studio. See [the rollout plan and design reference](PLAYROOM.md) for the shared artwork and layout.
 
 Run `npm run build`, then `npm run dev` for http://127.0.0.1:4174.
+
+The homepage and About page include Nomo's interactive greeting. A browser that blocks sound until a user gesture will show a prompt on the first hover. The robot button works with a tap or keyboard, and reduced motion keeps the greeting without the wave.
+
+With Playwright and Chrome available, run `node scripts/qa.mjs` and `node scripts/qa-pages.mjs` against the local server. The second check visits the sitemap, missing pages and Blog Studio. Editor screens use public stories as browser-only fixtures, with no sign-in or publishing.
 
 ## Vercel
 

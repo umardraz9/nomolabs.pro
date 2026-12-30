@@ -1,5 +1,5 @@
 import { getPostBySlug, listPosts } from './_lib/store.js';
-import { renderBlogPostHtml } from './_lib/render-blog.js';
+import { renderBlogPostHtml, renderMissingPostHtml } from './_lib/render-blog.js';
 
 export default async function handler(req, res) {
   try {
@@ -20,9 +20,7 @@ export default async function handler(req, res) {
       res.statusCode = 404;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('X-Robots-Tag', 'noindex');
-      return res.end(
-        `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Article Not Found — NomoLabs Journal</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/refined.css"><link rel="stylesheet" href="/blog/blog.css"></head><body class="inner-page blog-reader-page"><main style="padding:80px 5%;text-align:center"><h1>Article not found</h1><p>This story may have been moved or unpublished.</p><p><a class="button dark" href="/blog/">Back to NomoLabs Journal →</a></p></main></body></html>`
-      );
+      return res.end(await renderMissingPostHtml());
     }
 
     const html = await renderBlogPostHtml(post, allPosts);

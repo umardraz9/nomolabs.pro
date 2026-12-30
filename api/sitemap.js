@@ -1,4 +1,5 @@
 import { listPosts } from './_lib/store.js';
+import { releases } from '../src/games.mjs';
 
 const STATIC_ROUTES = [
   { path: '', changefreq: 'weekly', priority: '1.0' },
@@ -7,6 +8,7 @@ const STATIC_ROUTES = [
   { path: 'blog/', changefreq: 'daily', priority: '0.9' },
   { path: 'contact/', changefreq: 'monthly', priority: '0.7' },
   { path: 'super-tasker/', changefreq: 'monthly', priority: '0.8' },
+  ...releases.map(({slug}) => ({path: `games/${slug}/`, changefreq: 'monthly', priority:'0.8'})),
   { path: 'games/alphabet-beach/', changefreq: 'monthly', priority: '0.8' },
   { path: 'games/alphabet-beach/privacy/', changefreq: 'yearly', priority: '0.4' },
   { path: 'games/the-last-caravan/', changefreq: 'monthly', priority: '0.8' },

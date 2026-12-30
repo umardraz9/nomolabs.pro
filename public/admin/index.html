@@ -4,25 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#f1f1ed">
+  <meta name="theme-color" content="#d3bafa">
   <title>NomoLabs Blog Studio — Editorial Dashboard</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/playroom.css">
   <link rel="stylesheet" href="/blog/blog.css">
   <link rel="stylesheet" href="/admin/admin.css">
   <script type="module" src="/admin/admin.js"></script>
 </head>
 <body>
   <section class="auth-screen" id="auth-screen">
+    <div class="studio-illustration">
+      <a class="brand" href="/" aria-label="NomoLabs home"><span class="brandmark">n</span>nomo<span class="brand-light">labs</span></a>
+      <img src="/assets/playroom/reader.webp" width="1120" height="747" alt="Nomo reading a storybook">
+      <a class="text-link" href="/blog/">Read studio stories ↗</a>
+    </div>
     <form class="auth-card" id="login-form">
-      <div class="studio-brand">
-        <span class="studio-monogram" aria-hidden="true">n</span>
-        <div>
-          <strong>nomolabs</strong>
-          <small>BLOG STUDIO</small>
-        </div>
-      </div>
-      <h1>Editorial Sign In</h1>
-      <p>Write, preview, and publish articles directly to the NomoLabs Journal.</p>
+      <h1>Blog Studio</h1>
+      <p>Sign in to write, preview and publish studio stories.</p>
 
       <div class="field">
         <label for="login-editor">Author profile</label>
@@ -38,7 +37,7 @@
         <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter studio passcode" required>
       </div>
 
-      <button class="btn primary" type="submit" style="width:100%">Enter Blog Studio ↗</button>
+      <button class="btn primary" type="submit" style="width:100%">Sign in ↗</button>
       <p class="error-msg" id="login-error" role="alert"></p>
       <div class="auth-hint" id="login-hint" hidden></div>
     </form>

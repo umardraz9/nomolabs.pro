@@ -1,0 +1,935 @@
+/* Shared product stages, game galleries and document readers. */
+.game-page .sky-copy h1 span {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.39em;
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.game-page .handheld img {
+  aspect-ratio: 1.76;
+}
+.game-play {
+  display: grid;
+  grid-template-columns: 36% minmax(0, 1fr);
+  gap: 6%;
+  padding-block: clamp(34px, 4vw, 68px) var(--gutter);
+  align-items: start;
+}
+.game-controls {
+  margin-top: 18px;
+}
+.game-controls summary {
+  padding-block: 17px;
+}
+.game-controls details p,
+.game-play > div > p,
+.game-story p {
+  color: #493858;
+}
+.reel-view {
+  width: 100%;
+  position: relative;
+  background: var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+  display: block;
+  cursor: zoom-in;
+  box-shadow: 0 5px 0 var(--ink);
+}
+.reel-view img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+.reel-view span {
+  position: absolute;
+  bottom: 11px;
+  right: 11px;
+  border-radius: 50%;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font: 700 24px var(--title);
+}
+.reel-nav {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-block: 18px 10px;
+}
+.reel .reel-nav p {
+  flex: 1;
+  font-size: 15px;
+  text-align: left;
+  margin: 0;
+  text-wrap: pretty;
+}
+.reel-nav strong {
+  color: #5722cb;
+  margin-right: 6px;
+  font-family: var(--title);
+  white-space: nowrap;
+}
+.reel .reel-nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #eadbff;
+  margin: 0;
+  font-size: 23px;
+}
+.reel .reel-nav button:hover {
+  background: var(--ink);
+  color: white;
+}
+.reel-strip {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  padding: 6px 6px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #bf9df8 transparent;
+}
+.reel-strip a {
+  flex: none;
+  width: clamp(93px, 17%, 120px);
+  border-radius: 10px;
+}
+.reel-strip img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.reel-strip [aria-current] {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    0 0 0 5px var(--violet);
+}
+html:has(.reel dialog[open]) {
+  overflow: hidden;
+}
+.game-story {
+  padding-block: var(--gutter);
+}
+.game-story img {
+  border: 9px solid var(--paper);
+  border-radius: 25px;
+  transform: rotate(-3deg);
+  box-shadow:
+    0 5px 0 #c7b0e8,
+    0 15px 25px #371b6626;
+}
+.game-story .button {
+  margin-top: 24px;
+}
+@media (max-width: 940px) {
+  .game-play {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+@media (max-width: 740px) {
+  .game-page .sky-copy h1 span {
+    font-size: 0.46em;
+  }
+  .reel .reel-nav p {
+    font-size: 14px;
+  }
+  .game-story img {
+    width: 96%;
+    margin: auto;
+  }
+}
+.wrap,
+.beach-wrap {
+  width: var(--wrap);
+  margin-inline: auto;
+}
+.product figure {
+  margin: 0;
+}
+.product h2 em {
+  font-style: normal;
+}
+.product .sky-layout {
+  min-height: clamp(600px, 50vw, 810px);
+}
+.product .sky-copy > p {
+  max-width: 38ch;
+}
+.product .sky-copy .platform {
+  font-size: 14px;
+  margin: 20px 0 0;
+  max-width: 48ch;
+}
+.product-actions,
+.guide,
+.product-end nav,
+.beach-install,
+.support-strip,
+.journey-bottom,
+.gameplay-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 25px;
+}
+.preview-link {
+  text-decoration: none;
+  color: var(--ink);
+  font: 620 17px var(--title);
+}
+.guide,
+.product-end nav {
+  justify-content: center;
+  gap: 10px clamp(20px, 3.25vw, 54px);
+  font: 600 17px var(--title);
+}
+.guide {
+  padding-block: 24px;
+}
+.guide a,
+.product-end a {
+  padding-block: 10px;
+}
+.guide a:hover,
+.product-end a:hover,
+.preview-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  color: var(--violet);
+}
+.product-end {
+  text-align: center;
+  background: #eee3ff;
+  padding: 30px 0;
+}
+.product-end p {
+  font-size: 15px;
+  max-width: min(90%, 75ch);
+  margin: 10px auto 0;
+  color: var(--muted);
+}
+.handheld {
+  position: relative;
+  width: 97%;
+  margin-inline: auto;
+  padding: 3% 3% 9%;
+  background: linear-gradient(150deg, #ae84ff 0%, #783de2 38%, #602bbb 100%);
+  border-radius: 10% / 13%;
+  transform: rotate(6deg);
+  box-shadow:
+    inset 0 3px 3px #fff9,
+    inset 0 -5px 6px #451f9f,
+    0 10px 0 #421f84,
+    0 25px 34px #47186850;
+}
+.handheld img {
+  aspect-ratio: 1.68;
+  object-fit: cover;
+  border: clamp(6px, 0.8vw, 14px) solid #221834;
+  border-radius: 8%/12%;
+  box-shadow:
+    0 2px 2px #ffffffa1,
+    0 -3px 2px #310762;
+}
+.handheld::before,
+.handheld::after {
+  content: '';
+  position: absolute;
+  width: 5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  bottom: 3%;
+  right: 9%;
+  background: radial-gradient(circle at 40% 25%, #ffb157 3%, #ff6501 50%, #c52d02 90%);
+  box-shadow:
+    0 3px #55194c,
+    0 0 0 2px #321c68;
+}
+.handheld::before {
+  right: 16%;
+}
+.handheld span {
+  position: absolute;
+  left: 9%;
+  bottom: 4%;
+  width: 13%;
+  height: 4.6%;
+  border-radius: 4px;
+  transform: skew(-16deg);
+  background: repeating-linear-gradient(90deg, #2a163f 0 10%, transparent 10% 22%);
+}
+.caravan-page .handheld {
+  transform: rotate(-5deg);
+}
+.sky-art i {
+  position: absolute;
+  aspect-ratio: 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+}
+.spark {
+  width: 17%;
+  top: -13%;
+  left: -5%;
+  background-image: url(/assets/playroom/star.webp);
+  animation: sparkle 5s ease-in-out infinite;
+}
+.token {
+  width: 12%;
+  right: -3%;
+  bottom: -5%;
+  background-image: url(/assets/playroom/coin.webp);
+  animation: bob 4s ease-in-out infinite alternate;
+}
+.devices {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-bottom: 1vw;
+}
+.devices img {
+  width: 35%;
+  aspect-ratio: 9/19;
+  object-fit: cover;
+  object-position: top;
+  border: clamp(5px, 0.58vw, 9px) solid var(--ink);
+  border-radius: 17% / 8%;
+  transform: rotate(-10deg) translateY(4%);
+  box-shadow:
+    0 4px 0 #5d3e83,
+    0 20px 34px #3b155547;
+}
+.devices img + img {
+  transform: rotate(9deg) translateY(-3%);
+  position: relative;
+}
+.devices ~ .spark {
+  top: 4%;
+  left: 0;
+}
+.devices ~ .token {
+  right: 2%;
+  bottom: 10%;
+}
+.section,
+.beach-section {
+  padding-block: var(--gutter);
+}
+.beach-facts,
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  text-align: center;
+  padding: 27px 0;
+  margin-block: 18px 0;
+  background: #ffe675;
+  border-radius: 26px;
+  font: 670 clamp(17px, 1.65vw, 25px) var(--title);
+  letter-spacing: -0.035em;
+}
+.beach-facts > *,
+.facts > * {
+  padding: 5px 10px;
+}
+.beach-facts > * + *,
+.facts > * + * {
+  border-left: 1px solid #34201940;
+}
+.product h2 {
+  font-size: clamp(36px, 3.85vw, 56px);
+  text-wrap: balance;
+}
+.product :is(h2, h3) + p,
+.beach-copy p,
+.plan-panel p {
+  margin-top: 17px;
+}
+.product :is(.section, .beach-section) p {
+  color: #4a3958;
+}
+.section-heading,
+.section-head,
+.chronicle-heading,
+.beach-section-heading {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 7%;
+  align-items: end;
+  margin-bottom: 44px;
+}
+.section-heading p,
+.section-head p,
+.chronicle-heading p,
+.beach-section-heading p {
+  max-width: 48ch;
+}
+.chronicle,
+.beach-voyage,
+.beach-parent,
+.support-section {
+  background: #eadbff;
+}
+.beach-split,
+.chronicle-book,
+.story-book,
+.plan-panel,
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6%;
+  align-items: center;
+}
+.beach-scene,
+.story-art img,
+.chapter-art img,
+.shot img,
+.product [data-gallery] img,
+.plan-panel > img {
+  border-radius: 24px;
+}
+.beach-benefits {
+  margin: 25px 0 0;
+  display: grid;
+  gap: 18px;
+}
+.beach-benefits dt {
+  font: 650 22px/1.2 var(--title);
+  letter-spacing: -0.035em;
+}
+.beach-benefits dd {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.48;
+}
+.beach-perks {
+  line-height: 1.55;
+  padding-left: 20px;
+}
+.beach-perks li {
+  margin-block: 10px;
+}
+.beach-activity-shot figcaption {
+  color: var(--ink);
+}
+.beach-install,
+.support-strip {
+  justify-content: space-between;
+  gap: 32px;
+}
+.beach-final,
+.support-strip,
+.plan-panel {
+  background: linear-gradient(120deg, #ffefa0, #ffd25e);
+}
+.support-strip,
+.plan-panel {
+  padding: clamp(28px, 4vw, 62px);
+  border-radius: 32px;
+}
+.beach-install .beach-copy,
+.support-strip > div {
+  flex: 1;
+  min-width: min(335px, 100%);
+}
+.beach-install .button,
+.support-strip .button {
+  flex: none;
+}
+.beach-stack-stage {
+  background: linear-gradient(155deg, #f1e6ff, #d8bcff);
+  border: 0;
+}
+.beach-stack-card {
+  border: 2px solid var(--ink);
+  box-shadow:
+    0 6px var(--ink),
+    0 20px 35px #3d165b36;
+  color: var(--ink);
+  background: var(--paper);
+}
+.beach-stack-card:nth-of-type(2) {
+  background: #ffdf6d;
+}
+.beach-stack-card:nth-of-type(3) {
+  background: #d1f2e6;
+}
+.beach-stack-card:nth-of-type(4) {
+  background: #ffcfb5;
+}
+.beach-stack-card figcaption span,
+.beach-stack-controls,
+.beach-stack-outro h3,
+.beach-all-screenshots summary {
+  color: var(--ink);
+}
+.beach-stack-card figcaption span {
+  font: 650 16px var(--title);
+  text-transform: none;
+}
+.beach-stack-card img {
+  border-radius: 12px;
+}
+.beach-stack-image {
+  width: 100%;
+  align-self: center;
+}
+.beach-gallery-grid,
+.tablet-gallery,
+.gallery,
+.road-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.beach-gallery-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+  padding: 14px 0 24px;
+}
+.beach-gallery-grid img {
+  border-radius: 16px;
+}
+.beach-gallery-grid a {
+  display: block;
+  cursor: zoom-in;
+}
+.beach-screenshot-category {
+  border-top: 0;
+}
+.beach-screenshot-category summary {
+  font-size: 18px;
+}
+.shot,
+[data-gallery] {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  transition: transform 0.2s;
+}
+.shot:hover,
+[data-gallery]:hover {
+  transform: translateY(-4px);
+}
+.product figcaption:not(.beach-stack-card figcaption) {
+  font: 620 18px/1.3 var(--title);
+  padding-top: 14px;
+}
+.product figcaption p {
+  margin-top: 6px;
+}
+.product figcaption small,
+.screen-category {
+  font: 500 14px var(--title);
+  color: var(--muted);
+}
+.beach-gallery-grid figcaption span {
+  font-size: 15px;
+}
+.feature-list,
+.villain-tactics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.feature-list article {
+  background: #ffed95;
+  border-radius: 24px;
+  padding: clamp(24px, 2.8vw, 44px);
+}
+.feature-list article:nth-child(2) {
+  background: #e5d5ff;
+}
+.feature-list article:nth-child(3) {
+  background: #b8ebd8;
+}
+.feature-list h3,
+.villain-tactics h3,
+.road-rules h3 {
+  font-size: clamp(24px, 2.1vw, 31px);
+  margin-top: 12px;
+}
+.feature-list span,
+.villain-tactics span,
+.road-rules span,
+.chapter-art span {
+  font: 630 14px var(--title);
+}
+.villain-tactics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 32px;
+}
+.villain-tactics p,
+.road-rules p {
+  font-size: 17px;
+}
+.product .chapter-instruction,
+.chapter-entry .entry-toggle,
+.chapter-roman,
+.shot-label,
+.gameplay-footnote .eyebrow,
+.journey-bottom > span {
+  display: none;
+}
+.chapter-entry small {
+  display: block;
+  font: 600 13px var(--title);
+  margin-bottom: 5px;
+  color: #5925b2;
+}
+.entry-content {
+  padding: 0 0 21px;
+}
+.chapter-adversary {
+  margin-block: 16px;
+  padding: 16px 20px;
+  background: #ffffff85;
+  border-radius: 17px;
+}
+.chapter-adversary span {
+  display: none;
+}
+.chapter-adversary strong {
+  font: 650 19px var(--title);
+}
+.chapter-adversary p {
+  font-size: 16px;
+  margin-top: 5px;
+}
+.chapter-tags {
+  font: 590 15px var(--title);
+  color: #5326a7;
+}
+.gallery figcaption h3 {
+  font-size: clamp(22px, 2.2vw, 32px);
+  margin: 9px 0 14px;
+}
+.product .gallery figcaption p {
+  font:
+    450 17px/1.5 DM,
+    sans-serif;
+}
+.zoom-label {
+  min-width: 40px;
+}
+.chapters summary span {
+  color: var(--violet);
+  font-size: 0.8em;
+}
+.chapters summary::after {
+  margin-left: auto;
+}
+.chapter-art,
+.story-art {
+  align-self: start;
+  position: sticky;
+  top: 36px;
+}
+.chapter-art p {
+  font: 670 27px var(--title);
+  margin: 5px 0;
+}
+.journey-bottom,
+.gameplay-footnote {
+  justify-content: flex-end;
+  margin-top: 24px;
+  font-weight: 650;
+  color: #5722cb;
+}
+.villain-zoom,
+.zoom-label {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  padding: 10px 14px;
+  border-radius: 40px;
+  background: var(--paper);
+  font: 650 14px var(--title);
+}
+.road-rules {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 32px;
+}
+.gameplay-section {
+  padding-top: 0;
+}
+.product dialog {
+  background: var(--paper);
+  color: var(--ink);
+  width: min(95%, 1180px);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: 0 5px var(--ink);
+  text-align: center;
+}
+.product dialog::backdrop {
+  background: #22102edd;
+}
+.product dialog button {
+  display: grid;
+  place-items: center;
+  margin: 0 0 12px auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-size: 28px;
+}
+.product dialog img {
+  max-height: 70dvh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.lightbox-caption,
+.product dialog p {
+  margin-top: 10px;
+}
+.product .phone-showcase {
+  background: #e4d2ff;
+  padding-block: var(--gutter);
+  min-height: auto;
+  color: var(--ink);
+}
+.product .phone-showcase :is(h2, em, p) {
+  color: var(--ink);
+}
+.phone-showcase .dots button.selected {
+  background: var(--violet);
+}
+.phone-showcase .carousel-controls {
+  background: var(--paper);
+  box-shadow: 0 3px var(--ink);
+  border: 1px solid var(--ink);
+}
+.tablet-gallery + .section-heading {
+  margin-top: var(--gutter);
+}
+#family-plan {
+  padding-top: 0;
+}
+.plan-panel .text-link,
+.support-grid .button {
+  margin-top: 22px;
+  display: inline-flex;
+}
+.page-head {
+  padding: clamp(136px, 11vw, 170px) 0 clamp(80px, 7vw, 122px);
+}
+.page-head::before {
+  background-position: center 53%;
+}
+.page-head .wrap {
+  width: min(var(--wrap), 1000px);
+}
+.page-head a {
+  font: 620 17px var(--title);
+}
+.page-head h1 {
+  margin: 20px 0;
+  font-size: clamp(54px, 6.2vw, 90px);
+}
+.page-head p {
+  max-width: 46ch;
+}
+.legal,
+.beach-policy > :is(.beach-policy-intro, .beach-policy-contents, section) {
+  width: min(100%, 780px);
+  margin: auto;
+  line-height: 1.65;
+}
+.beach-policy > :is(.beach-policy-intro, .beach-policy-contents, section) {
+  width: min(var(--wrap), 780px);
+}
+.legal,
+.beach-policy-intro {
+  padding-block: 44px 74px;
+}
+.beach-policy-intro {
+  padding-bottom: 24px;
+}
+.legal p,
+.beach-policy p {
+  margin-block: 15px;
+  line-height: 1.66;
+}
+.document-page h2 {
+  font-size: clamp(29px, 2.55vw, 40px);
+  margin: 42px 0 14px;
+}
+.document-page main a:not(.page-head a) {
+  color: #5024aa;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.beach-policy-contents {
+  display: flex;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+}
+.beach-policy section:last-child {
+  padding-bottom: 72px;
+}
+.beach-policy-summary,
+.legal > p:first-child {
+  background: #eee3ff;
+  border-radius: 24px;
+  padding: 24px 28px;
+}
+@media (max-width: 1000px) {
+  .product-actions {
+    gap: 16px;
+  }
+  .product .sky-layout {
+    min-height: 560px;
+  }
+  .preview-link {
+    font-size: 15px;
+  }
+  .feature-list,
+  .villain-tactics,
+  .road-rules {
+    gap: 16px;
+  }
+  .villain-tactics,
+  .beach-gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .guide {
+    font-size: 16px;
+  }
+  .product .sky-copy .platform {
+    font-size: 12px;
+  }
+}
+@media (max-width: 740px) {
+  .product .sky-layout {
+    padding-bottom: 76px;
+    gap: 42px;
+    min-height: auto;
+  }
+  .product .sky-copy h1 {
+    font-size: clamp(46px, 11.8vw, 66px);
+  }
+  .product-actions,
+  .beach-install,
+  .support-strip {
+    justify-content: center;
+    gap: 14px;
+  }
+  .product .sky-copy .platform {
+    margin: 18px auto 0;
+    font-size: 12px;
+  }
+  .guide,
+  .product-end nav {
+    gap: 0 19px;
+    font-size: 15px;
+  }
+  .guide {
+    padding: 15px 0;
+  }
+  .devices img {
+    width: 32%;
+  }
+  .handheld {
+    width: 94%;
+  }
+  .spark {
+    left: -2%;
+  }
+  .beach-facts,
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 0;
+    padding: 18px 9px;
+  }
+  .beach-facts > *:nth-child(3),
+  .facts > *:nth-child(3) {
+    border-left: none;
+  }
+  .section-heading,
+  .section-head,
+  .chronicle-heading,
+  .beach-section-heading,
+  .beach-split,
+  .chronicle-book,
+  .story-book,
+  .plan-panel,
+  .support-grid,
+  .feature-list,
+  .gallery,
+  .road-rules {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .section-heading,
+  .section-head,
+  .chronicle-heading,
+  .beach-section-heading {
+    margin-bottom: 26px;
+    gap: 16px;
+  }
+  .chapter-art,
+  .story-art {
+    position: static;
+  }
+  .product h2 {
+    font-size: clamp(32px, 8.8vw, 43px);
+  }
+  .beach-gallery-grid,
+  .tablet-gallery,
+  .villain-tactics {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .beach-install,
+  .support-strip {
+    text-align: center;
+  }
+  .page-head {
+    padding: 112px 0 66px;
+  }
+  .page-head h1 {
+    font-size: clamp(40px, 11.4vw, 60px);
+  }
+  .legal,
+  .beach-policy-intro {
+    padding-block: 18px 46px;
+  }
+  .beach-policy-intro {
+    padding-bottom: 8px;
+  }
+  .zoom-label,
+  .villain-zoom {
+    font-size: 12px;
+    right: 8px;
+    bottom: 8px;
+    padding: 8px 10px;
+  }
+  .product .beach-stack-card {
+    max-height: 80svh;
+    overflow: auto;
+  }
+  .beach-stack-card figcaption p {
+    font-size: 15px;
+  }
+  .product .beach-stack-controls {
+    font-size: 12px;
+  }
+  .product .beach-stack-card h3 {
+    font-size: 27px;
+  }
+}

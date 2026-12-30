@@ -28,6 +28,7 @@ try {
 }
 
 const root = path.resolve('dist');
+const port = Number(process.env.PORT || 4174);
 const mimeTypes = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -98,4 +99,4 @@ http.createServer(async (req, res) => {
       res.end('Page not found');
     }
   }
-}).listen(4174, '127.0.0.1', () => console.log('http://127.0.0.1:4174'));
+}).listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}`));
