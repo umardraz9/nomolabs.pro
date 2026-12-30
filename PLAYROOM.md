@@ -17,6 +17,8 @@
 
 ## Maintenance
 
+Run `npm ci` before the first build. The build bundles the interactive homepage from `src/playroom/scene.js` into `dist/nomo-scene.js` and `dist/nomo-scene.css`. The game guide in `public/playroom.js` reads the collection cards. Its voice clips and no-WebGL sprites live in `public/assets/playroom/`. About and 404 retain the simpler greeting.
+
 Run `npm run build` from the repository root, then `npm run dev`. The local preview defaults to port 4174. Set `PORT` to run the preview and the browser tests on another port. Edit studio content in the page generator and the team data in `src/team.json`. Alphabet Beach, Super Tasker and The Last Caravan live under `public/games/alphabet-beach`, `public/super-tasker` and `src/caravan`. Server-rendered journal pages share the templates in `public/blog`.
 
 The newer game pages, collection tiles and sitemap entries use `src/games.mjs`. Each entry points to an article slug in `data/blogs.json`. The gallery uses full screenshots and small thumbnails in each game’s assets directory. See `src/GAME_IMAGES.md` for the original studio images. Run the build after changing these sources.

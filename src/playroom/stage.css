@@ -1,0 +1,274 @@
+.hero .nomo {
+  left: 54%;
+  top: 11.8%;
+  width: 36.2%;
+  height: 66.9%;
+}
+.hero .shadow {
+  left: 56.5%;
+  top: 84%;
+  width: 30%;
+  height: 6.3%;
+}
+.hero .star:not(.small) {
+  left: 54.1%;
+  top: 13.8%;
+  width: 7.1%;
+}
+.hero .coin,
+.hero .trail {
+  display: none;
+}
+.hero .coin.middle {
+  display: block;
+  top: 47%;
+  left: 45.5%;
+  width: 4.2%;
+}
+.hero .coin.far {
+  display: block;
+  top: 42%;
+  left: 51%;
+  width: 2.75%;
+}
+.hero .cartridge {
+  left: 89.2%;
+  width: 8%;
+}
+.hero .heart {
+  left: 88.5%;
+}
+.hero .bubble {
+  z-index: 4;
+  right: 37.5%;
+}
+.hatchery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  color: #371b58;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hatchery canvas {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 77.777778%;
+  height: 58.333333%;
+}
+.hatchery .cloud-fx {
+  pointer-events: none;
+}
+.hatchery .shell[data-falling] {
+  pointer-events: none;
+}
+.hatchery .shell[data-falling] img {
+  animation: none;
+}
+.hatchery .shell[data-form='friend'] {
+  touch-action: pan-y;
+}
+.hatchery .prompt,
+.hatchery .replay {
+  transition: translate 0.28s ease-out;
+}
+@media (min-width: 741px) {
+  .hatchery.left-drop :is(.prompt, .replay) {
+    translate: -11.5cqw 0;
+  }
+}
+.hatchery button {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.hatchery .shell {
+  border-radius: 48% 48% 40% 40% / 55% 55% 44% 44%;
+  transform: translateX(-50%);
+  min-width: 44px;
+  min-height: 44px;
+}
+.hatchery button:focus-visible {
+  outline: 3px dashed #4d22b1;
+  outline-offset: 4px;
+}
+.prompt,
+.replay {
+  font: 620 clamp(15px, 1.42cqw, 23px)/1.2 var(--title);
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.hatchery [hidden] {
+  display: none;
+}
+.prompt {
+  right: 62.5%;
+  bottom: 16.4%;
+  gap: 0.5cqw;
+  transform: rotate(-7deg);
+}
+.prompt svg {
+  width: 5.2cqw;
+  transform: rotate(12deg) translateY(18%);
+}
+.prompt:hover,
+.replay:hover {
+  color: #6926cf;
+}
+.replay {
+  right: 63%;
+  bottom: 16.3%;
+  gap: 0.46em;
+  font-size: clamp(14px, 1.26cqw, 20px);
+}
+.replay svg {
+  width: 1.25em;
+  transition: transform 0.3s;
+}
+.replay:hover svg {
+  transform: rotate(-50deg);
+}
+.announce {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@media (min-width: 741px) and (max-width: 1120px) {
+  .prompt,
+  .replay {
+    bottom: 12%;
+  }
+  .intro .actions {
+    gap: 10px;
+  }
+  .intro .sound-label {
+    display: none;
+  }
+  .intro .sound {
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    width: 44px;
+    justify-content: center;
+  }
+}
+@media (min-width: 741px) and (max-width: 880px) {
+  .prompt,
+  .replay {
+    bottom: 12.5%;
+  }
+  .hero .coin.middle {
+    left: 47%;
+    top: 47%;
+  }
+}
+@media (max-width: 740px) {
+  .hero .nomo {
+    left: 59%;
+    width: 33.45%;
+    height: 61.82%;
+    top: 14%;
+  }
+  .hero .shadow {
+    left: 62.8%;
+    width: 30%;
+    top: 83.7%;
+  }
+  .hero .star:not(.small) {
+    left: 58.9%;
+    top: 14%;
+    width: 7%;
+  }
+  .hero .star.small {
+    left: 89%;
+  }
+  .hero .heart {
+    left: 90.4%;
+    top: 30%;
+  }
+  .hero .cartridge {
+    left: 90%;
+    top: 41%;
+    width: 7.4%;
+  }
+  .hero .coin.middle,
+  .hero .coin.far {
+    display: none;
+  }
+  .hero .bubble {
+    top: 4%;
+    bottom: auto;
+    right: 29%;
+    font-size: 14px;
+    padding: 0.44em 0.9em;
+  }
+  .prompt,
+  .replay {
+    left: 46.7%;
+    right: auto;
+    bottom: 38.2%;
+    gap: 0;
+    font-size: clamp(13px, 2.1cqw, 18px);
+    transform: rotate(-8deg);
+  }
+  .prompt svg {
+    width: 5.1cqw;
+    position: absolute;
+    top: calc(50% + 0.9em);
+    left: 1%;
+    transform: rotate(38deg);
+  }
+  .replay {
+    transform: none;
+    gap: 0.3em;
+    left: 46%;
+    bottom: 38%;
+  }
+}
+@media (max-width: 355px) {
+  .replay {
+    font-size: 12px;
+    left: 45%;
+  }
+  .hero header .brand,
+  header .brand {
+    font-size: 21px;
+  }
+  header .nav-cta {
+    right: 48px;
+    gap: 6px;
+    padding-inline: 10px;
+  }
+}
+.shell img {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  bottom: -19.33%;
+  width: 152%;
+  transform: translateX(-50%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell img {
+    animation: nod 2.6s alternate ease-in-out infinite;
+  }
+  .shell.apricot img {
+    animation-delay: -1.5s;
+  }
+  @keyframes nod {
+    from {
+      rotate: -2deg;
+    }
+    to {
+      rotate: 2deg;
+    }
+  }
+}

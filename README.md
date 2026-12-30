@@ -2,7 +2,7 @@
 
 The Playroom theme connects the studio homepage, collection, product pages, journal, policies, support and Blog Studio. See [the rollout plan and design reference](PLAYROOM.md) for the shared artwork and layout.
 
-Run `npm run build`, then `npm run dev` for http://127.0.0.1:4174.
+Run `npm ci`, `npm run build`, then `npm run dev` for http://127.0.0.1:4174.
 
 The homepage and About page include Nomo's interactive greeting. A browser that blocks sound until a user gesture will show a prompt on the first hover. The robot button works with a tap or keyboard, and reduced motion keeps the greeting without the wave.
 

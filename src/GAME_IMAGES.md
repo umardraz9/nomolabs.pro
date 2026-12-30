@@ -30,7 +30,7 @@ The game pages use NomoLabs cover artwork and screenshots from the studio’s pu
 ## [missile-dodge](https://nomolabs.itch.io/missile-dodge)
 
 - [cover.webp](https://img.itch.zone/aW1nLzMzNzgwOTcyLmpwZw==/original/IT7tBN.jpg)
-- [icon.webp](https://img.itch.zone/aW1nLzMzNzgwOTE1LnBuZw==/original/%2FnbmLV.png)
+- [icon.webp](https://img.gamepix.com/games/missile-dodge-x/icon/missile-dodge-x.png) uses the square artwork from [Missile Dodge X on GamePix](https://www.gamepix.com/play/missile-dodge-x).
 - [feature.webp](https://img.itch.zone/aW1nLzMzNzgwMzcwLnBuZw==/original/f7X6pK.png)
 - [screen-5.webp](https://img.itch.zone/aW1hZ2UvNTU5MzQxMC8zMzc4MDY0NC5wbmc=/original/F2qgLi.png)
 - [screen-4.webp](https://img.itch.zone/aW1hZ2UvNTU5MzQxMC8zMzc4MDYzOC5wbmc=/original/qVIe09.png)

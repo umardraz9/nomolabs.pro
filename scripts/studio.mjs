@@ -46,12 +46,42 @@ export function teamCards(team, { detailed = false } = {}) {
 }
 
 export function studioPages(home, team) {
-  const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
   const hello = home.match(/<section class="hello"[\s\S]*?<\/section>/)[0];
+  // Interior pages keep the lightweight greeting without the homepage game guide.
   function withNomo(title, text, href, label) {
-    return hero
-      .replace(/<h1[^>]*>.*?<\/h1>\s*<p>.*?<\/p>/, `<h1 id="welcome">${title}</h1><p>${text}</p>`)
-      .replace(/<a class="button"[^>]*>.*?<\/a>/, action(href, label));
+    return `<section class="hero" aria-labelledby="welcome">
+    <div class="scene">
+      <div class="scenery" aria-hidden="true">
+        <span class="cloud"></span>
+        <span class="trail"></span>
+        <span class="star"></span><span class="star small"></span>
+        <span class="heart"></span><span class="cartridge"></span>
+        <span class="coin"></span><span class="coin middle"></span><span class="coin far"></span>
+        <span class="shadow"></span>
+      </div>
+      <button class="nomo" type="button" aria-label="Say hello to Nomo">
+        <span class="float" aria-hidden="true">
+          <span class="arm"><span class="glove"></span></span>
+          <img class="console" src="/assets/playroom/body.webp" width="690" height="670" alt="" fetchpriority="high">
+          <span class="face">
+            <span class="eyes"><span></span><span></span></span>
+            <span class="mouth"></span>
+          </span>
+        </span>
+      </button>
+      <span class="bubble" role="status" aria-live="polite"></span>
+    </div>
+    <div class="container intro">
+      <h1 id="welcome">${title}</h1><p>${text}</p>
+      <div class="actions">
+        ${action(href, label)}
+        <button class="sound" type="button" aria-label="Nomo’s voice" aria-pressed="false">
+          <span class="speaker" aria-hidden="true"></span><span class="sound-label">Enable sound</span>
+        </button>
+      </div>
+    </div>
+    <div class="edge"></div>
+  </section>`;
   }
   return {
     about: {

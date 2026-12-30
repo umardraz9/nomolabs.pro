@@ -64,6 +64,7 @@ const pages = { ...studioPages(home, team), ...gamePages(blogPosts) };
 for (const [slug, p] of Object.entries(pages)) {
   let head = home.match(/<head>[\s\S]*?<\/head>/)[0];
   head = head
+    .replace('<link rel="stylesheet" href="/nomo-scene.css">', '')
     .replace(
       '<script src="/playroom.js" defer></script>',
       '<link rel="stylesheet" href="/pages.css">' +

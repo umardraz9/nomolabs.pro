@@ -749,9 +749,6 @@ header:after {
   height: 100%;
   object-fit: cover;
 }
-.choice[href="/games/missile-dodge/"] img {
-  object-position: left;
-}
 .choice[hidden] {
   display: none;
 }
@@ -805,6 +802,7 @@ header:after {
   border-radius: 38px;
 }
 .tasktext {
+  container-type: inline-size;
   width: 49%;
   padding: 5.1% 0 5.1% 5.4%;
 }
@@ -825,8 +823,51 @@ header:after {
 .tasktext p:not(.feature-title) {
   max-width: 442px;
 }
-.task .button {
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
   margin-top: 30px;
+}
+.task-play {
+  display: block;
+  width: 192px;
+  border-radius: 8px;
+  transition: transform 0.2s;
+}
+/* Align the visible badge with the button, excluding its transparent 41px border. */
+.task-play img {
+  width: 114.54%;
+  margin: -7.27%;
+}
+@container (max-width: 440px) {
+  .task-actions {
+    gap: 14px;
+  }
+  .task-play {
+    width: 164px;
+  }
+  .task-actions .button {
+    min-height: 48px;
+    padding: 0 15px;
+    font-size: 16px;
+    gap: 10px;
+  }
+}
+@container (max-width: 366px) {
+  .task-play {
+    width: 148px;
+  }
+  .task-actions .button {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 15px;
+    gap: 7px;
+  }
+  .task-actions .button span {
+    font-size: 16px;
+  }
 }
 .screens {
   position: absolute;
@@ -1143,6 +1184,7 @@ footer :focus-visible {
     transform: translateY(-6px);
   }
   .button:hover,
+  .task-play:hover,
   .nav-cta:hover,
   .news a:hover {
     transform: translateY(-4px);
@@ -1584,7 +1626,8 @@ footer :focus-visible {
     max-width: 320px;
     margin: auto;
   }
-  .task .button {
+  .task-actions {
+    justify-content: center;
     margin-top: 18px;
   }
   .screens {

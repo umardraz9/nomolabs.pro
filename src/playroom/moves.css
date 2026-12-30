@@ -1,0 +1,94 @@
+.hero .hatchery canvas:not(.cloud-fx) {
+  height: 100%;
+}
+.hero.has-runner .nomo .float {
+  visibility: hidden;
+  animation: none;
+}
+.hero.has-runner .shadow {
+  animation: none;
+}
+.hero.has-runner .nomo:focus-visible {
+  outline-offset: 5px;
+}
+.hero .dash {
+  position: absolute;
+  left: 89.4%;
+  width: 8%;
+  height: auto;
+  aspect-ratio: 1;
+  top: 40.3%;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero .dash .cartridge {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition:
+    scale 0.22s,
+    filter 0.22s;
+}
+.hero.has-runner .dash {
+  pointer-events: auto;
+  cursor: pointer;
+  border-radius: 25%;
+}
+.hero .dash .run-hint {
+  display: none;
+}
+.hero.has-runner .run-hint {
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 87%;
+  transform: translateX(-50%) rotate(-8deg);
+  color: #342145;
+  font-weight: 750;
+  font-size: clamp(13px, 1.28vw, 24px);
+  letter-spacing: -0.03em;
+  transition: transform 0.18s;
+}
+.hero.has-runner .dash:hover .run-hint,
+.hero.has-runner .dash:focus-visible .run-hint {
+  transform: translateX(-50%) rotate(-3deg) scale(1.1);
+}
+.hero.has-runner .dash.fast .run-hint {
+  color: #6417c7;
+}
+.hero.has-runner .dash:focus-visible {
+  outline: 3px dashed #532087;
+}
+.hero .dash:disabled {
+  opacity: 1;
+}
+.hero .dash:hover .cartridge,
+.hero .dash:focus-visible .cartridge {
+  scale: 1.12;
+  filter: drop-shadow(0 5px 9px #804aef72);
+}
+.hero.has-runner .dash.fast .cartridge {
+  animation: burst-chip 0.54s cubic-bezier(0.2, 0.9, 0.5, 1);
+}
+@keyframes burst-chip {
+  40% {
+    rotate: 18deg;
+    scale: 0.8;
+  }
+  70% {
+    rotate: -20deg;
+    scale: 1.2;
+  }
+}
+@media (max-width: 740px) {
+  .hero .dash {
+    left: 90%;
+    width: 7.4%;
+    top: 41%;
+  }
+}
